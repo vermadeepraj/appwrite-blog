@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Collaborative Drawing Canvas</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1>🎨 Collaborative Drawing Canvas</h1>
+            <div class="user-info">
+                <span id="username">Loading...</span>
+                <span class="user-color-indicator" id="userColorIndicator"></span>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Sidebar -->
+            <aside class="sidebar">
+                <div class="tool-section">
+                    <h3>Tools</h3>
+                    <div class="tool-buttons">
+                        <button class="tool-btn active" data-tool="brush" title="Brush">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M12 19l7-7 3 3-7 7-3-3z"></path>
+                                <path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"></path>
+                            </svg>
+                            Brush
+                        </button>
+                        <button class="tool-btn" data-tool="eraser" title="Eraser">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M20 20H7L3 16l10-10 8 8-1 6z"></path>
+                            </svg>
+                            Eraser
+                        </button>
+                    </div>
+                </div>
+
+                <div class="tool-section">
+                    <h3>Color</h3>
+                    <div class="color-picker-container">
+                        <input type="color" id="colorPicker" value="#000000">
+                        <div class="preset-colors">
+                            <button class="color-preset" data-color="#000000" style="background: #000000;"></button>
+                            <button class="color-preset" data-color="#FF0000" style="background: #FF0000;"></button>
+                            <button class="color-preset" data-color="#00FF00" style="background: #00FF00;"></button>
+                            <button class="color-preset" data-color="#0000FF" style="background: #0000FF;"></button>
+                            <button class="color-preset" data-color="#FFFF00" style="background: #FFFF00;"></button>
+                            <button class="color-preset" data-color="#FF00FF" style="background: #FF00FF;"></button>
+                            <button class="color-preset" data-color="#00FFFF" style="background: #00FFFF;"></button>
+                            <button class="color-preset" data-color="#FFFFFF" style="background: #FFFFFF; border: 1px solid #ccc;"></button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tool-section">
+                    <h3>Stroke Width</h3>
+                    <input type="range" id="strokeWidth" min="1" max="50" value="3" class="slider">
+                    <div class="stroke-preview">
+                        <div id="strokePreview" style="width: 3px; height: 3px;"></div>
+                    </div>
+                </div>
+
+                <div class="tool-section">
+                    <h3>Actions</h3>
+                    <div class="action-buttons">
+                        <button id="undoBtn" class="action-btn" title="Undo (Ctrl+Z)">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M3 7v6h6"></path>
+                                <path d="M21 17a9 9 0 00-9-9 9 9 0 00-6 2.3L3 13"></path>
+                            </svg>
+                            Undo
+                        </button>
+                        <button id="redoBtn" class="action-btn" title="Redo (Ctrl+Y)">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M21 7v6h-6"></path>
+                                <path d="M3 17a9 9 0 019-9 9 9 0 016 2.3l3 2.7"></path>
+                            </svg>
+                            Redo
+                        </button>
+                        <button id="clearBtn" class="action-btn danger" title="Clear Canvas">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="3 6 5 6 21 6"></polyline>
+                                <path d="M19 6v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6m3 0V4a2 2 0 012-2h4a2 2 0 012 2v2"></path>
+                            </svg>
+                            Clear
+                        </button>
+                    </div>
+                </div>
+
+                <div class="tool-section">
+                    <h3>Online Users (<span id="userCount">0</span>)</h3>
+                    <div id="usersList" class="users-list"></div>
+                </div>
+
+                <div class="tool-section">
+                    <h3>Stats</h3>
+                    <div class="stats">
+                        <div class="stat-item">
+                            <span class="stat-label">Latency:</span>
+                            <span id="latency" class="stat-value">-- ms</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">FPS:</span>
+                            <span id="fps" class="stat-value">60</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Connection:</span>
+                            <span id="connectionStatus" class="stat-value status-connected">Connected</span>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Canvas Area -->
+            <main class="canvas-container">
+                <canvas id="drawingCanvas"></canvas>
+                <canvas id="cursorCanvas"></canvas>
+                <div id="cursors"></div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="/socket.io/socket.io.js"></script>
+    <script type="module" src="main.js"></script>
+</body>
+</html>
